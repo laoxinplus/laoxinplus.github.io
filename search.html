@@ -1,0 +1,92 @@
+---
+layout: default
+title: 站内搜索
+---
+<style>
+.search-wrap{max-width:800px;margin:2rem auto;padding:0 1rem;}
+#search-input{width:100%;padding:10px 14px;font-size:16px;border:1px solid #ddd;border-radius:6px;box-sizing:border-box;}
+#search-input:focus{outline:none;border-color:#409eff;}
+.search-result{margin-top:1rem;}
+.search-item{padding:12px 0;border-bottom:1px solid #eee;}
+.search-item h3{margin:0 0 4px;}
+.search-item a{text-decoration:none;color:#2277ee;}
+.search-item a:hover{text-decoration:underline;}
+.search-excerpt{color:#666;font-size:14px;margin:4px 0 0;}
+.empty-tip{color:#999;margin-top:1rem;}
+</style>
+
+<div class="search-wrap">
+  <input type="text" id="search-input" placeholder="输入关键词搜索文章标题、内容、标签..." autocomplete="off">
+  <div class="search-result" id="search-result"></div>
+</div>
+
+<!-- 引入 lunr CDN -->
+<script src="https://unpkg.com/lunr/lunr.min.js"></script>
+<script>
+let lunrIndex;
+let docsStore = [];
+const resultBox = document.getElementById('search-result');
+const inputBox = document.getElementById('search-input');
+
+// 加载索引
+fetch('/search.json')
+.then(res => res.json())
+.then(data => {
+  docsStore = data;
+  lunrIndex = lunr(function(){
+    this.ref('url');
+    this.field('title', {boost:10}); // 标题权重最高
+    this.field('tags', {boost:5});
+    this.field('categories', {boost:5});
+    this.field('excerpt', {boost:3});
+    this.field('content');
+    data.forEach(doc=>{ this.add(doc); }, this);
+  })
+  // 读取url参数 ?q=xxx，打开页面自动搜索
+  const urlParams = new URLSearchParams(location.search);
+  const q = urlParams.get('q');
+  if(q){
+    inputBox.value = q;
+    runSearch(q);
+  }
+})
+.catch(err=>{
+  resultBox.innerHTML = `<div class="empty-tip">索引加载失败，请刷新重试</div>`;
+  console.error(err);
+})
+
+// 搜索函数
+function runSearch(keyword){
+  resultBox.innerHTML = '';
+  const kw = keyword.trim();
+  if(!kw) return;
+  let matches;
+  try{
+    matches = lunrIndex.search(kw);
+  }catch(e){
+    matches = [];
+  }
+  if(matches.length === 0){
+    resultBox.innerHTML = `<div class="empty-tip">没有找到相关文章</div>`;
+    return;
+  }
+  matches.forEach(item=>{
+    const post = docsStore.find(p=>p.url === item.ref);
+    const html = `
+      <div class="search-item">
+        <h3><a href="${post.url}">${post.title}</a></h3>
+        <div class="search-excerpt">${post.excerpt}</div>
+      </div>
+    `;
+    resultBox.innerHTML += html;
+  })
+}
+
+// 输入监听
+inputBox.addEventListener('input', (e)=>{
+  runSearch(e.target.value);
+})
+inputBox.addEventListener('keydown', (e)=>{
+  if(e.key === 'Enter') runSearch(e.target.value);
+})
+</script>
