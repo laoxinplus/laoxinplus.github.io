@@ -1,7 +1,7 @@
 ---
 layout:     post
 title:      陕2022TJ071 钢结构建筑金属围护系统构造图集
-subtitle:   标准图集 建筑图集 结构图集 陕西图集 陕2021TJ071
+subtitle:   标准图集 建筑图集 结构图集 陕西图集 陕2022TJ071
 date:       2026-12-07
 author:     峰兄
 header-img: img/the-first.png

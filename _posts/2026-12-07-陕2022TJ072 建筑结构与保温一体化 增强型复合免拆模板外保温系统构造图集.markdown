@@ -1,7 +1,7 @@
 ---
 layout:     post
 title:      陕2022TJ072 建筑结构与保温一体化 增强型复合免拆模板外保温系统构造图集
-subtitle:   标准图集 建筑图集 结构图集 陕西图集 陕2021TJ072
+subtitle:   标准图集 建筑图集 结构图集 陕西图集 陕2022TJ072
 date:       2026-12-07
 author:     峰兄
 header-img: img/the-first.png

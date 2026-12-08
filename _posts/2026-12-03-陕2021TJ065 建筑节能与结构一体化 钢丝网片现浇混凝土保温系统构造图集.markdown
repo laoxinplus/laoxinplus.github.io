@@ -1,7 +1,7 @@
 ---
 layout:     post
 title:      陕2021TJ065 建筑节能与结构一体化 钢丝网片现浇混凝土保温系统构造图集
-subtitle:   标准图集 建筑图集 结构图集 陕西图集 陕2021TJ065
+subtitle:   标准图集 建筑图集 结构图集 陕西图集 陕2022TJ065
 date:       2026-12-02
 author:     峰兄
 header-img: img/the-first.png
