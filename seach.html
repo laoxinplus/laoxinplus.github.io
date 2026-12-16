@@ -1,0 +1,98 @@
+---
+title: 站内搜索
+layout: default
+description: 站内搜索
+header-img: "img/tag-bg.jpg"
+---
+
+<!-- Page Header -->
+<header class="intro-header" style="background-image: url('{{ site.baseurl }}/{% if page.header-img %}{{ page.header-img }}{% else %}{{ site.header-img }}{% endif %}')">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+                <div class="site-heading" id="tag-heading">
+                    <h1>{% if page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}</h1>
+                    <span class="subheading">{{ page.description }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>指定静态网页搜索</title>
+  <style>
+    body { font-family: system-ui, sans-serif; padding: 2rem; background: #f5f7fa; }
+    .search-box { display: flex; max-width: 600px; margin: 0 auto 1.5rem; }
+    .search-box input { flex: 1; padding: .8rem 1.2rem; border: 2px solid #e2e8f0; border-radius: 50px 0 0 50px; outline: none; font-size: 1rem; }
+    .search-box input:focus { border-color: #3b82f6; }
+    .search-box button { padding: 0 1.6rem; border: none; background: #0f172a; color: #fff; border-radius: 0 50px 50px 0; cursor: pointer; }
+    #result { max-width: 600px; margin: 0 auto; }
+    .hit { background: #fff; padding: 1rem; border-radius: 10px; margin-bottom: .6rem; box-shadow: 0 2px 8px rgba(0,0,0,.05); }
+    mark { background: #fde68a; }
+    .tip { text-align: center; color: #94a3b8; }
+  </style>
+</head>
+<body>
+
+  <div class="search-box">
+    <input type="text" id="q" placeholder="站内搜索...">
+    <button id="btn">搜索</button>
+  </div>
+  <div id="result"></div>
+
+  <script>
+    // ================================================
+    // ★★★ 就是这一行：把这里改成您要搜索的静态网页地址 ★★★
+    const TARGET_URL = 'https://92zj.cn/2-tags.html/';
+    // ================================================
+
+    const input = document.getElementById('q');
+    const btn   = document.getElementById('btn');
+    const box   = document.getElementById('result');
+
+    // 抓取目标网页的纯文本
+    async function loadPageText() {
+      const res = await fetch(TARGET_URL);
+      const html = await res.text();
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      doc.querySelectorAll('script,style,noscript').forEach(el => el.remove());
+      return doc.body.innerText;
+    }
+
+    async function search() {
+      const kw = input.value.trim();
+      if (!kw) return;
+      box.innerHTML = '<p class="tip">正在加载目标网页…</p>';
+
+      try {
+        const text = await loadPageText();
+        // 按行拆分成段落，找出包含关键词的行
+        const lines = text.split(/\n+/).map(s => s.trim()).filter(Boolean);
+        const hits = lines.filter(l => l.toLowerCase().includes(kw.toLowerCase()));
+
+        if (!hits.length) {
+          box.innerHTML = '<p class="tip">没有找到匹配内容 🔍</p>';
+          return;
+        }
+
+        const esc = kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const re  = new RegExp(`(${esc})`, 'gi');
+        box.innerHTML = hits.map(h =>
+          `<div class="hit">${h.replace(re, '<mark>$1</mark>')}</div>`
+        ).join('');
+      } catch (e) {
+        box.innerHTML = '<p class="tip">加载失败，可能是跨域限制（CORS）。</p>';
+      }
+    }
+
+    btn.addEventListener('click', search);
+    input.addEventListener('keydown', e => { if (e.key === 'Enter') search(); });
+  </script>
+</body>
+</html>
