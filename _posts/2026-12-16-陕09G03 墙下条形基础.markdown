@@ -12,7 +12,7 @@ tags:
 - 结构图集 
 - 陕西图集
 ---
-## 陕09G03 墙下条形基础
+## 图集名称：陕09G03 墙下条形基础
 ![陕09G03.png](https://pic1.imgdb.cn/i/035FSxAG7eWF5Dm0te4WNr.png)
 ## 下载地址 ##
 

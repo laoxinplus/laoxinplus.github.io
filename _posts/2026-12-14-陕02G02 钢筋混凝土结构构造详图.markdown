@@ -12,7 +12,7 @@ tags:
 - 结构图集 
 - 陕西图集
 ---
-## 陕02G02 钢筋混凝土结构构造详图
+## 图集名称：陕02G02 钢筋混凝土结构构造详图
 ![陕02G02.png](https://pic1.imgdb.cn/i/035EpJEp2J0hhHuVpErUXO.png)
 ## 下载地址 ##
 

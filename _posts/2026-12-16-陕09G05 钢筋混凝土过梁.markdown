@@ -12,7 +12,7 @@ tags:
 - 结构图集 
 - 陕西图集
 ---
-## 陕09G05 钢筋混凝土过梁
+## 图集名称：陕09G05 钢筋混凝土过梁
 ![陕09G05.png](https://pic1.imgdb.cn/i/035FSx91Uzg3XuqEDIcoBA.png)
 ## 下载地址 ##
 

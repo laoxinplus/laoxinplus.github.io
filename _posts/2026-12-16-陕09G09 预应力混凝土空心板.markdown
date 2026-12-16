@@ -12,7 +12,7 @@ tags:
 - 结构图集 
 - 陕西图集
 ---
-## 陕09G09 预应力混凝土空心板
+## 图集名称：陕09G09 预应力混凝土空心板
 ![陕09G09.png](https://pic1.imgdb.cn/i/035FSxCZDs0vobPx7PloIk.png)
 ## 下载地址 ##
 

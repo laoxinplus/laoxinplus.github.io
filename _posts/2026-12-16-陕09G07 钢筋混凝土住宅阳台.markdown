@@ -12,7 +12,7 @@ tags:
 - 结构图集 
 - 陕西图集
 ---
-## 陕09G07 钢筋混凝土住宅阳台
+## 图集名称：陕09G07 钢筋混凝土住宅阳台
 ![陕09G07.png](https://pic1.imgdb.cn/i/035FSxAX5FMH4IZCYq5xWF.png)
 ## 下载地址 ##
 

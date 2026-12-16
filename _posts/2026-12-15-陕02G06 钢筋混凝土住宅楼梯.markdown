@@ -12,7 +12,7 @@ tags:
 - 结构图集 
 - 陕西图集
 ---
-## 陕02G06 钢筋混凝土住宅楼梯
+## 图集名称：陕02G06 钢筋混凝土住宅楼梯
 ![陕02G06.png](https://pic1.imgdb.cn/i/035Es5AibkT8BzwehnSONB.png)
 ## 下载地址 ##
 
